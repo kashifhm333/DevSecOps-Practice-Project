@@ -1,4 +1,6 @@
+
 name: Terraform Deployment
+
 on: [push]
 
 permissions:
@@ -8,24 +10,33 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     defaults:
       run:
         working-directory: ./terraform
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
       - name: Fetch Keys from Vault
         uses: hashicorp/vault-action@v4.0.0
         with:
-          url: http://32.236.36.147:8200
+          url: http://32.236.36.147/:8200
           role: gh-actions-role
           method: jwt
           secrets: |
-            aws/creds/terraform-role access_key | AWS_ACCESS_KEY_ID ;
+            aws/creds/terraform-role access_key | AWS_ACCESS_KEY_ID
             aws/creds/terraform-role secret_key | AWS_SECRET_ACCESS_KEY
 
-      - uses: hashicorp/setup-terraform@v2.0.3
-      - run: terraform init
-      - run: terraform plan
-      - run: terraform apply -auto-approve
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v2
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Plan
+        run: terraform plan
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve
