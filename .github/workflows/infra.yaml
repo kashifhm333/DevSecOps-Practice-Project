@@ -22,7 +22,7 @@ jobs:
       - name: Fetch Keys from Vault
         uses: hashicorp/vault-action@v4.0.0
         with:
-          url: http://32.236.36.147/:8200
+          url: http://32.236.36.147:8200
           role: gh-actions-role
           method: jwt
           secrets: |
